@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 新增 Antigravity 作为第五个宿主。`setup` 在 PATH 中有 `agy`（或 `antigravity-ide` / `agy-ide` / `antigravity`）时把受管 skills 链到 `~/.gemini/config/skills/`，项目入口是 `.agents/rules/memory.md`（`trigger: always_on`），调用前缀为 `/codev-*`。`codev-memorize` 无论当前宿主是谁都写齐 Codex、Grok、Claude Code、Cursor、Antigravity 五份入口。
+
 ## 0.1.13 - 2026-11-07
 
 - 收口指令从 `codev-quickship` 改为 `codev-ship`。Codex 用 `$codev-ship`，Grok、Claude Code、Cursor 用 `/codev-ship`。行为不变：先做 checkpoint 收口，再同步版本、附注 tag 和 GitHub Release。

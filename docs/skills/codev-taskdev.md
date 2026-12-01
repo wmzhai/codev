@@ -52,4 +52,4 @@ Source: `codev`
 ## Next Recommended Steps
 
 - 人工验证功能
-- 验证通过后进入 `codev-ship` 或 `codev-checkpoint` 收口（Codex：`$codev-ship` / `$codev-checkpoint`，Grok：`/codev-ship` / `/codev-checkpoint`，Claude Code：`/codev-ship` / `/codev-checkpoint`，Cursor：`/codev-ship` / `/codev-checkpoint`）；触发收口即表示人工验证已经完成
+- 验证通过后进入 `codev-ship` 或 `codev-checkpoint` 收口（Codex：`$codev-ship` / `$codev-checkpoint`，Grok：`/codev-ship` / `/codev-checkpoint`，Claude Code：`/codev-ship` / `/codev-checkpoint`，Cursor：`/codev-ship` / `/codev-checkpoint`，Antigravity：`/codev-ship` / `/codev-checkpoint`）；触发收口即表示人工验证已经完成

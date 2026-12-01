@@ -13,13 +13,13 @@
 ## Source Of Truth
 - repo 内执行单元：`tasks/`
 - 公共记忆正文：`memory/`
-- 宿主入口：`AGENTS.md`、`.grok/rules/memory.md`、`.claude/rules/memory.md`、`.cursor/rules/memory.mdc`
+- 宿主入口：`AGENTS.md`、`.grok/rules/memory.md`、`.claude/rules/memory.md`、`.cursor/rules/memory.mdc`、`.agents/rules/memory.md`
 - 对外流程导航：`docs/workflows.md`
 - 对外 skill 手册：`docs/skills/README.md`
 - repo 级人类文档：`README.md`、`CHANGELOG`
 
 ## 不冲突规则
-- `codev-memorize` 把仓库事实收敛到 `memory/`，并为 Codex / Grok / Claude Code / Cursor 各留一份短入口；不按当前宿主裁剪这四份入口；不生成、不更新、不维护 `CLAUDE.md`。
+- `codev-memorize` 把仓库事实收敛到 `memory/`，并为 Codex / Grok / Claude Code / Cursor / Antigravity 各留一份短入口；不按当前宿主裁剪这五份入口；不生成、不更新、不维护 `CLAUDE.md`。
 - `codev-taskdev` 只负责按已审核 plan 实施代码、同步任务文档，并在实现收尾做一次语义不变精简和一次默认 build / 最小编译校验；这是 ship/checkpoint 之前唯一由 codev 自动承担的编译校验责任点。收尾时把本轮有验证证据的验收项勾成 `[x]`，不把勾选留给后续会话或 `codev-ship`。
 - 只有明确需要轻量 `commit/push` 时，才用 `codev-checkpoint`。
 - `codev-commit` 只提交并推送当前仓库已经存在的改动，不做版本、changelog、任务归档或检查。

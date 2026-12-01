@@ -23,10 +23,11 @@ description: 读取 `tasks/` 下已审核的任务计划，默认选择最小编
 - Grok / Grok Build TUI：`/<skill-name>`，例如 `/codev-ship`
 - Claude Code：`/<skill-name>`，例如 `/codev-ship`
 - Cursor：`/<skill-name>`，例如 `/codev-ship`
+- Antigravity：`/<skill-name>`，例如 `/codev-ship`
 
 判断依据：
 
-- 当前会话身份是 Grok、Claude Code 或 Cursor，或用户是用 `/skill` 触发的，用 `/`
+- 当前会话身份是 Grok、Claude Code、Cursor 或 Antigravity，或用户是用 `/skill` 触发的，用 `/`
 - 当前会话身份是 Codex，或用户是用 `$skill` 触发的，用 `$`
 
 ## Inputs
@@ -58,7 +59,7 @@ description: 读取 `tasks/` 下已审核的任务计划，默认选择最小编
 
 ## Workflow
 
-1. 定位仓库根目录并选择目标任务文件；如果没有待办任务，明确告知并停止。
+1. 定位任务目录并选择目标任务文件；如果没有待办任务，明确告知并停止。工作区契约如果指定了 `tasks/`，用那个目录，不要到代码子仓里找。契约没指定时，用当前仓库根目录的 `tasks/`。
 2. 完整读取任务文件，提取：
    - 目标与背景
    - 验收标准
@@ -117,7 +118,7 @@ description: 读取 `tasks/` 下已审核的任务计划，默认选择最小编
    - 本次自动精简的结果
    - 迁移、编译和已执行端到端验证的命令与结果
    - 尚未执行、且本地做不到的人工验证
-   - 下一步：用户只验收本地做不到的项；通过后再用当前宿主对应的 `codev-ship` 入口。Grok、Claude Code 或 Cursor 写 `/codev-ship`，Codex 写 `$codev-ship`
+   - 下一步：用户只验收本地做不到的项；通过后再用当前宿主对应的 `codev-ship` 入口。Grok、Claude Code、Cursor 或 Antigravity 写 `/codev-ship`，Codex 写 `$codev-ship`
 
 ## Rules
 

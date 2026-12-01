@@ -23,19 +23,21 @@ description: 分析当前仓库或当前目录子仓库的 GitHub Issues，或�
 - Grok / Grok Build TUI：`/<skill-name>`，例如 `/codev-taskdev`
 - Claude Code：`/<skill-name>`，例如 `/codev-taskdev`
 - Cursor：`/<skill-name>`，例如 `/codev-taskdev`
+- Antigravity：`/<skill-name>`，例如 `/codev-taskdev`
 
 判断依据：
 
-- 当前会话身份是 Grok、Claude Code 或 Cursor，或用户是用 `/skill` 触发的，用 `/`
+- 当前会话身份是 Grok、Claude Code、Cursor 或 Antigravity，或用户是用 `/skill` 触发的，用 `/`
 - 当前会话身份是 Codex，或用户是用 `$skill` 触发的，用 `$`
 
 ## Inputs
 
 从用户请求推断范围：
 
-- 如果用户没有输入任何参数，先在当前仓库的 open issues 里找编号最小的一条，只处理这一条。
+- 工作区契约如果指定了 issue 仓库和 `tasks/` 目录，以契约为准。代码可以落在子仓，但 issue 的读取、comment、close 和 task 文件都写到契约指定的位置，不跟代码子仓走。
+- 如果用户没有输入任何参数，先在契约指定的 issue 仓库的 open issues 里找编号最小的一条，只处理这一条。契约没指定时，用当前仓库。
 - 如果用户指定了单个 issue，如 `42` 或 `#42`，只处理该 issue。
-- 如果用户指定了 `<subdir>#70` 这样的参数，把 `<subdir>` 解析为当前目录下的子目录，并把目标仓库切换为该子目录里的 Git 仓库；随后读取这个目标仓库的 GitHub issue `#70`，并在该目标仓库内完成代码阅读、任务查重和 `tasks/` 写入。
+- 如果用户指定了 `<subdir>#70` 这样的参数，把 `<subdir>` 解析为当前目录下的子目录，代码阅读切到该子目录里的 Git 仓库。issue 与 `tasks/` 仍按工作区契约；契约没指定时，才读取该子目录仓库的 issue `#70`，并把 task 写进该仓库的 `tasks/`。
 - 如果用户显式输入了多个 issue 编号，如 `42 43 44`、`42,43,44`、`42, 43 44` 或混写 `#42 #43,44`，把它们视为同一组 issue 集合；默认为这组 issue 创建一个总体 task，适合合并多个 issue 做一个版本。
 - 如果用户显式输入了多个带子目录前缀的 issue 引用，如 `<subdir>#70 <subdir>#71`，把它们视为同一目标仓库的一组 issue；所有带子目录前缀的 issue 引用必须指向同一个子目录，不要在一次 task 生成里混合多个子仓库。
 - 如果用户带了 `gh issue list` 可接受的过滤条件，如 `--label`、`--milestone`、`--assignee`，按这些条件取 issue。
@@ -78,9 +80,9 @@ description: 分析当前仓库或当前目录子仓库的 GitHub Issues，或�
    - 只有在输入源明显过大、无法作为一次可控实现时，才拆成多个可独立落地的任务。
    - 只有在多个小 issue 高度耦合、拆开会制造无意义边界时，才合并为一个任务。
    - 同一个输入源如果拆成多个任务，也按连续的新整数任务号分别创建，不再使用字母后缀。
-8. 创建或复用仓库根目录的 `tasks/`。
+8. 创建或复用工作区契约指定的 `tasks/`。契约没指定时，用目标仓库根目录的 `tasks/`。
 9. 分配编号并保留已有任务为默认行为：
-   - 在目标仓库内扫描 `tasks/` 和 `tasks/done/` 中已有任务文件名的基础整数部分，取最大值顺延；如果还没有任务，从 `T01` 开始。
+   - 在上一步确定的 `tasks/` 和 `tasks/done/` 中扫描已有任务文件名的基础整数部分，取最大值顺延；如果还没有任务，从 `T01` 开始。
    - 同一个输入源拆成多个任务时，按连续的新整数任务号分别创建，例如 `T12`、`T13`、`T14`。
    - 如果任务来自单个 issue，先在 `tasks/` 和 `tasks/done/` 里查找是否已经有任务通过文件内容映射到同一个 issue 编号；兼容历史任务中的 `## Source Issues` 段和新任务标题下方的 `Issue:` / `Issues:` 行。只有用户明确要求 regenerate 或 overwrite 时才覆盖或重建。
    - 如果任务来自用户显式输入的多个 issue 编号，先用规范化后的完整 issue 集合去查找是否已经有任务映射到完全相同的 issue 集合。不要因为存在单 issue 或部分重叠的旧任务就默认阻止创建；这类重叠在“合并多个 issue 做一个版本 task”的场景下是允许的，但要在结果摘要里提醒用户注意已有重叠任务。
@@ -150,7 +152,7 @@ description: 分析当前仓库或当前目录子仓库的 GitHub Issues，或�
 {可选：评论中的技术约束、需求细节、取舍说明}
 ```
 
-13. 输出简短摘要，包含分析了多少 issue 或直接输入源、经过了哪些确认点、创建了多少任务、任务文件路径、当前分支、结果依赖链，以及“用户接下来应审核 task plan，再进入当前宿主对应的 `codev-taskdev` 入口”的提示。这句提示必须按上面的调用前缀规则写，例如 Grok、Claude Code 或 Cursor 写 `/codev-taskdev`，Codex 写 `$codev-taskdev`；不要把错误宿主的前缀写进用户提示。
+13. 输出简短摘要，包含分析了多少 issue 或直接输入源、经过了哪些确认点、创建了多少任务、任务文件路径、当前分支、结果依赖链，以及“用户接下来应审核 task plan，再进入当前宿主对应的 `codev-taskdev` 入口”的提示。这句提示必须按上面的调用前缀规则写，例如 Grok、Claude Code、Cursor 或 Antigravity 写 `/codev-taskdev`，Codex 写 `$codev-taskdev`；不要把错误宿主的前缀写进用户提示。
 
 ## Rules
 

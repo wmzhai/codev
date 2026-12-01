@@ -1,10 +1,10 @@
 # codev DevFlow
 
-`codev` 是一套面向 Codex、Grok、Claude Code 和 Cursor 的 codev skills 集合。默认工作环境是 macOS；暂不支持 Windows。
+`codev` 是一套面向 Codex、Grok、Claude Code、Cursor 和 Antigravity 的 codev skills 集合。默认工作环境是 macOS；暂不支持 Windows。
 
 ## 1. 安装
 
-默认执行 `./setup` 时，会探测 PATH 中的 `codex`、`grok`、`claude`、`cursor`，只为已经安装的客户端刷新全局目录。没有对应客户端的宿主会跳过；四个都没有则安装失败。`setup` 只安装本仓库当前受管的 skills。
+默认执行 `./setup` 时，会探测 PATH 中的 `codex`、`grok`、`claude`、`cursor`、`agy`（以及 `antigravity-ide` / `agy-ide` / `antigravity`），只为已经安装的客户端刷新全局目录。没有对应客户端的宿主会跳过；五个都没有则安装失败。`setup` 只安装本仓库当前受管的 skills。
 
 ### 全局安装
 
@@ -20,8 +20,9 @@ cd ~/codev
 - Grok：`~/.grok/skills/`
 - Claude Code：`~/.claude/skills/`
 - Cursor：`~/.cursor/skills/`
+- Antigravity：`~/.gemini/config/skills/`
 
-暂不支持项目内 vendored 安装。Codex 用 `$codev-issue2task` 这类入口；Grok、Claude Code 和 Cursor 用 `/codev-issue2task`。
+暂不支持项目内 vendored 安装。Codex 用 `$codev-issue2task` 这类入口；Grok、Claude Code、Cursor 和 Antigravity 用 `/codev-issue2task`。
 
 ## 2. 升级
 
@@ -35,10 +36,10 @@ git pull --ff-only
 
 ## 3. 使用流程
 
-下面用 Codex 的 `$` 写法；Grok、Claude Code 与 Cursor 把 `$` 换成 `/`，例如 `/codev-taskdev`。
+下面用 Codex 的 `$` 写法；Grok、Claude Code、Cursor 与 Antigravity 把 `$` 换成 `/`，例如 `/codev-taskdev`。
 
 1. 先读 [docs/workflows.md](docs/workflows.md)。
-2. 新仓库或记忆体系过期时，用 `$codev-memorize`。它会写齐公共 `memory/` 以及 Codex / Grok / Claude Code / Cursor 四份入口，换工具也能接手；不生成、不维护 `CLAUDE.md`。
+2. 新仓库或记忆体系过期时，用 `$codev-memorize`。它会写齐公共 `memory/` 以及 Codex / Grok / Claude Code / Cursor / Antigravity 五份入口，换工具也能接手；不生成、不维护 `CLAUDE.md`。
 3. 需求进入任务流时，用 `$codev-issue2task` 生成 `tasks/` 下的 task plan；在工作区根目录也可以用 `$codev-issue2task <subdir>#70` 指向当前目录下某个子仓库的 GitHub issue。
 4. 人工审核 task plan 后，用 `$codev-taskdev` 在 task 分支推进实现；它会在收尾自动做一次语义不变精简和默认 build / 最小编译校验，并把有验证证据的验收项勾成 `[x]`。这是 ship/checkpoint 之前唯一由 codev 自动承担的编译校验责任点。
 5. 跟踪开源上游但需要保留本地运行补丁时，用 `$codev-syncpatch`；它默认不提交、不 push、不默认创建分支，会先评估本地补丁能否安全重放。
@@ -55,5 +56,6 @@ git pull --ff-only
 - Grok 入口：`.grok/rules/memory.md`
 - Claude Code 入口：`.claude/rules/memory.md`
 - Cursor 入口：`.cursor/rules/memory.mdc`
+- Antigravity 入口：`.agents/rules/memory.md`
 - 公共记忆：`memory/`
 - 底层运行规则：`skills/<name>/SKILL.md`

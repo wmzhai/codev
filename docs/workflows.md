@@ -2,7 +2,7 @@
 
 `docs/workflows.md` 是 codev 的唯一工作流导航。默认先读这里，再按需要进入对应的 skill 手册。
 
-文档里的 `$codev-*` 是 Codex 写法；Grok、Claude Code 与 Cursor 把 `$` 换成 `/`，例如 `/codev-taskdev`。
+文档里的 `$codev-*` 是 Codex 写法；Grok、Claude Code、Cursor 与 Antigravity 把 `$` 换成 `/`，例如 `/codev-taskdev`。
 
 ## 默认主线
 
@@ -28,8 +28,8 @@ README.md
 ### 1. 仓库准备
 
 - 默认先读 `README.md`、当前宿主入口、本文和 `docs/skills/README.md`。
-- 需要刷新仓库记忆入口时，用 `$codev-memorize`；它会写齐公共 `memory/` 以及 `AGENTS.md`、`.grok/rules/memory.md`、`.claude/rules/memory.md`、`.cursor/rules/memory.mdc`。不生成、不维护 `CLAUDE.md`。
-- `setup` 只安装本仓库当前受管的 codev skills，并按 PATH 中的 `codex` / `grok` / `claude` / `cursor` 刷新对应全局目录。
+- 需要刷新仓库记忆入口时，用 `$codev-memorize`；它会写齐公共 `memory/` 以及 `AGENTS.md`、`.grok/rules/memory.md`、`.claude/rules/memory.md`、`.cursor/rules/memory.mdc`、`.agents/rules/memory.md`。不生成、不维护 `CLAUDE.md`。
+- `setup` 只安装本仓库当前受管的 codev skills，并按 PATH 中的 `codex` / `grok` / `claude` / `cursor` / `agy`（及 `antigravity-ide` / `agy-ide` / `antigravity`）刷新对应全局目录。
 
 ### 2. 任务入口
 
@@ -68,3 +68,4 @@ README.md
 - Grok 入口：`.grok/rules/memory.md`
 - Claude Code 入口：`.claude/rules/memory.md`
 - Cursor 入口：`.cursor/rules/memory.mdc`
+- Antigravity 入口：`.agents/rules/memory.md`

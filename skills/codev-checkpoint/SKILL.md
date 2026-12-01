@@ -21,7 +21,7 @@ description: 人工验证通过后的统一收口第一阶段：任务归档、�
 
 ## Preconditions
 
-- 用户显式调用 `checkpoint` / `codev-checkpoint`（Codex 为 `$...`，Grok、Claude Code 与 Cursor 为 `/...`），且本轮已完成人工验证；用户触发即表示相关实现收尾检查已在外部完成。
+- 用户显式调用 `checkpoint` / `codev-checkpoint`（Codex 为 `$...`，Grok、Claude Code、Cursor 与 Antigravity 为 `/...`），且本轮已完成人工验证；用户触发即表示相关实现收尾检查已在外部完成。
 - 当前仓库允许直接推送主干；若主干受保护、权限不足或必须走 PR，立即阻塞。
 - 收口范围从当前工作目录解析：先定位当前 git 仓库根；若该仓库本地规则（如 `memory/core/invariants.md` 或宿主入口）明确列出可见子仓，则一并纳入，不按来源推断过滤。
 - 禁止使用 skill 文本、历史会话或其他项目中的绝对路径作为默认工作区。
@@ -43,11 +43,12 @@ description: 人工验证通过后的统一收口第一阶段：任务归档、�
    - 用户显式 task；
    - 与当前分支同名的 `tasks/Txx-*.md`；
    - 否则无 task 收口。
+   - 工作区契约如果指定了 `tasks/` 和 issue 仓库，任务与 issue 的 comment、close 都用契约位置，不跟代码子仓走。
 3. 列出未提交改动并确认收口范围。
 4. 有 task 时执行任务收口：
    - 更新人工验收结论、风险与后续项；
    - 补齐 `Acceptance Criteria` / `验收标准` 的通过项；
-   - 使用 `git mv` 把 task 移入 `tasks/done/`（目录不存在先创建）。
+   - 使用 `git mv` 把 task 移入契约指定的 `tasks/done/`（目录不存在先创建）。契约没指定时，用当前仓库的 `tasks/done/`。
 5. 同步任务相关文档：
    - 更新与任务直接相关且已确认的 `docs/`、`memory/`；
    - 任务涉及工作流/约束变更时更新 `memory/` 与相关宿主入口；

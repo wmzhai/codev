@@ -66,6 +66,7 @@ version_surface_files=(
   ".grok/rules/memory.md"
   ".claude/rules/memory.md"
   ".cursor/rules/memory.mdc"
+  ".agents/rules/memory.md"
   "memory/core/invariants.md"
   "CHANGELOG"
   "${ship_files[@]}"

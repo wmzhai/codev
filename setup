@@ -13,11 +13,18 @@ die() {
 }
 
 if [ $# -ne 0 ]; then
-  die "no arguments supported; run setup without args to install skills for clients found in PATH (codex, grok, claude, cursor)"
+  die "no arguments supported; run setup without args to install skills for clients found in PATH (codex, grok, claude, cursor, agy)"
 fi
 
 host_client_installed() {
-  command -v "$1" >/dev/null 2>&1
+  local client_cmd
+
+  for client_cmd in "$@"; do
+    if command -v "$client_cmd" >/dev/null 2>&1; then
+      return 0
+    fi
+  done
+  return 1
 }
 
 codex_skills_dir() {
@@ -34,6 +41,10 @@ claude_skills_dir() {
 
 cursor_skills_dir() {
   printf '%s\n' "${HOME}/.cursor/skills"
+}
+
+antigravity_skills_dir() {
+  printf '%s\n' "${HOME}/.gemini/config/skills"
 }
 
 ensure_symlink_or_absent() {
@@ -146,8 +157,20 @@ install_for_cursor() {
   install_direct_skill_links "$(cursor_skills_dir)" "Cursor"
 }
 
+install_for_antigravity() {
+  install_direct_skill_links "$(antigravity_skills_dir)" "Antigravity"
+}
+
 skip_host() {
-  echo "skipping $1: '$2' not found in PATH"
+  local host_label="$1"
+  shift
+  local joined
+  local old_ifs="$IFS"
+
+  IFS='/'
+  joined="$*"
+  IFS="$old_ifs"
+  echo "skipping ${host_label}: '${joined}' not found in PATH"
 }
 
 installed_any=0
@@ -180,6 +203,13 @@ else
   skip_host Cursor cursor
 fi
 
+if host_client_installed agy antigravity-ide agy-ide antigravity; then
+  install_for_antigravity
+  installed_any=1
+else
+  skip_host Antigravity agy antigravity-ide agy-ide antigravity
+fi
+
 if [ "$installed_any" -eq 0 ]; then
-  die "no supported client found in PATH (need one of: codex, grok, claude, cursor)"
+  die "no supported client found in PATH (need one of: codex, grok, claude, cursor, agy)"
 fi

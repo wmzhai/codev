@@ -5,7 +5,7 @@
 ## 命名约定
 
 - codev 自定义 skill：使用 `codev-*` 前缀。
-- 用户对话里的调用前缀：Codex 用 `$codev-*`，Grok、Claude Code 和 Cursor 用 `/codev-*`。落盘文档同时写四家。
+- 用户对话里的调用前缀：Codex 用 `$codev-*`，Grok、Claude Code、Cursor 和 Antigravity 用 `/codev-*`。落盘文档同时写五家。
 
 ## 1. 仓库初始化与记忆
 
