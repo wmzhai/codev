@@ -2,7 +2,12 @@
 
 ## Unreleased
 
+## 0.1.14 - 2026-12-05
+
 - 新增 Antigravity 作为第五个宿主。`setup` 在 PATH 中有 `agy`（或 `antigravity-ide` / `agy-ide` / `antigravity`）时把受管 skills 链到 `~/.gemini/config/skills/`，项目入口是 `.agents/rules/memory.md`（`trigger: always_on`），调用前缀为 `/codev-*`。`codev-memorize` 无论当前宿主是谁都写齐 Codex、Grok、Claude Code、Cursor、Antigravity 五份入口。
+- `codev-ship` 在选版本号之前先按仓库本地规则确定发版范围。规则点名的每个仓库都要对照上次发版 tag 与 `HEAD`；工作区干净也不能跳过。漏掉则不得打 tag，也不得把这次 ship 报成完成。
+- `codev-commit` 改为极速全量提交：用 `git add -A` 提交当前仓库已有的全部改动（含未跟踪文件，仅遵守 `.gitignore`），不按来源筛选，也不再询问确认。
+- `codev-memorize` 改为机制优先：能用测试或 lint 强制的约束先落成检查，再删掉对应文字。本仓库删掉 `memory/core/` 里的 `scope.md`、`symptom-routing.md`、`system-map.md`、`workflows.md`；`invariants.md` 只留判断性约束和检查索引。新增 `test/memory-lint.sh`，`npm test` 依次运行 `test/*.sh`。
 
 ## 0.1.13 - 2026-11-07
 

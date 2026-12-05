@@ -115,13 +115,6 @@ assert_contains "docs/workflows.md" "codev-ship"
 assert_contains "docs/workflows.md" "codev-checkpoint"
 assert_contains "docs/workflows.md" "如果仓库没有 task，也可按无 task 模式收尾"
 assert_contains "docs/workflows.md" '`codev-taskdev` 负责代码实现、任务文档同步，以及一次实现收尾精简和默认 build / 最小编译校验'
-assert_contains "memory/core/invariants.md" "递增版本号最后一段"
-assert_contains "memory/core/invariants.md" "v<VERSION>"
-assert_contains "memory/core/invariants.md" "若仓库里没有可定位 task，则 ship 按无 task 模式收尾"
-assert_contains "memory/core/invariants.md" '`codev-taskdev` 负责从 `tasks/` 中选择目标 plan'
-assert_contains "memory/core/invariants.md" "默认 build / 最小编译校验"
-assert_contains "memory/core/invariants.md" '默认同步已有 `CHANGELOG`'
-assert_contains "memory/core/invariants.md" "用户触发 ship/checkpoint 即表示"
 
 for path in "${version_surface_files[@]}"; do
   assert_not_contains "$path" "$legacy_digit_label"
@@ -147,15 +140,11 @@ for path in "${ship_rule_files[@]}"; do
   assert_contains "$path" "提交正文"
   assert_contains "$path" "--generate-notes"
 done
-assert_contains "memory/core/invariants.md" "附注 tag"
-assert_contains "memory/core/invariants.md" "gh release create"
-assert_contains "memory/core/invariants.md" "同一份 changelog 版本段"
 assert_contains "skills/codev-ship/agents/openai.yaml" "git tag -a"
 assert_contains "skills/codev-ship/agents/openai.yaml" "gh release create"
 assert_contains "skills/codev-ship/SKILL.md" "禁止再递增"
 assert_contains "docs/skills/codev-ship.md" "不再递增"
 assert_not_contains "skills/codev-ship/SKILL.md" "仓库未初始化版本体系"
-assert_contains "memory/core/invariants.md" "首发版本为 \`0.0.1\`"
 assert_contains "README.md" "首发版本为 \`0.0.1\`"
 assert_contains "docs/workflows.md" "首发版本为 \`0.0.1\`"
 

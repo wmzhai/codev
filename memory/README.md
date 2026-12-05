@@ -1,22 +1,21 @@
 # Memory
 
-`memory/` 是本仓库的公共记忆正文，回答“先看哪里、该改哪里、怎么验证”。Codex、Grok、Claude Code、Cursor 和 Antigravity 都读这里；五家的入口文件只负责专用前缀和跳转。
+`memory/` 是本仓库唯一的公共记忆正文，五家宿主入口（`AGENTS.md`、`.grok/rules/memory.md`、`.claude/rules/memory.md`、`.cursor/rules/memory.mdc`、`.agents/rules/memory.md`）只放前缀和跳转。本仓库是 codev skills 集合，不是业务仓库。
 
-## 热路径
-1. 当前宿主入口：`AGENTS.md`（Codex）、`.grok/rules/memory.md`（Grok）、`.claude/rules/memory.md`（Claude Code）、`.cursor/rules/memory.mdc`（Cursor）或 `.agents/rules/memory.md`（Antigravity）
-2. `memory/core/invariants.md`
-3. `docs/workflows.md`
-4. `memory/core/symptom-routing.md`
-5. 对应的 skill 手册：`docs/skills/*.md`
+能机械判定的约束已落成 `test/` 下的检查，不在这里重复；这里只写检查管不到的导航与判断。
 
-## 冷路径
-- 仓库结构边界：`memory/core/system-map.md`
-- 默认动作与验证：`memory/core/workflows.md`
-- 仓库职责边界：`memory/core/scope.md`
+## 先看哪里
+- 判断性约束与检查索引：`memory/core/invariants.md`
+- 用户流程与该用哪个 skill：`docs/workflows.md`
+- 某个 skill 的行为：`skills/<name>/SKILL.md`（运行规则唯一来源）；用户手册在 `docs/skills/<name>.md`
+- 安装链路：`setup`，行为以 `test/setup-smoke.sh` 为准
 
-## 范围
-- `core/`：仓库总图、症状路由、稳定约束、默认工作流
-- `docs/workflows.md`：唯一工作流导航
-- `docs/skills/`：每个 skill 的用户级详细手册
-- `skills/`：各 skill 自身的 `SKILL.md` 仍然是运行规则来源
-- 当仓库结构或安装链路变化时，优先先更新这里，再回头修五家入口、`README.md` 和测试脚本
+## 改哪里、跑什么
+| 改动 | 同步落点 | 必跑 |
+| --- | --- | --- |
+| 新增或删除 skill | `skills/<name>/`、`setup` 与 `test/setup-smoke.sh` 的 `MANAGED_SKILLS`、`docs/skills/`、`README.md` | `npm test` |
+| 改 skill 行为或描述 | `SKILL.md`、`agents/openai.yaml`、`docs/skills/<name>.md` | `npm test` |
+| 改安装链路 | `setup`、`test/setup-smoke.sh`、`README.md` | `./test/setup-smoke.sh` |
+| 改 memory 或宿主入口 | 本目录与五份入口 | `./test/memory-lint.sh` |
+
+`npm test` 依次运行 `test/*.sh`。同一类错误反复出现时，补一条检查，不追加文字。
